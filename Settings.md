@@ -25,9 +25,15 @@ Labels come straight from the app
 
  Every option name and value on this page is taken from the SMS build's own on-screen strings, so it should match what you see on the TV. Wording can differ slightly if you load a translated language file, but the layout and behaviour are the same.
 
+![SMS Menu: Display settings, Device settings, Browser settings, Player settings, Help, Save settings, Shutdown console and Exit SMS](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/sms-menu.png)
+
+Start opens the SMS menu.
+
 ## Device settings — storage & network
 
 This is the menu you care about most on this fork: it is where you turn storage devices on. Each device has an **Autostart** toggle (whether it starts automatically at boot), and — when the device is *not* currently running — a matching **Start … support** item appears at the bottom of the menu so you can bring it up right now without rebooting.
+
+From the top, the menu lists the six storage **Autostart** toggles (USB, i.LINK, MX4SIO, MMCE, HDD APA, HDD BDM); **Network settings…** with the three network **Autostart** rows (HOST, SMB, UDPFS) under it; **Disable CD/DVD** and **CD/DVD speed**; **Controller port 2** and **Directional buttons**; then the **Start … support** items, **Pair Bluetooth controller** when the Bluetooth driver is available, and **Refresh connections**.
 
 ### Autostart toggles
 
@@ -35,14 +41,14 @@ Each toggle shows `on` or `off`. On a clean install (no saved settings) every on
 
 | Option | Device it starts | Values |
 | --- | --- | --- |
-| **Autostart HOST ( ps2dev )** | The ps2dev `host:` stack (ps2client on a PC). One of three mutually exclusive network rows. | on / off |
-| **Autostart SMB** | The SMB1/CIFS share client. One of three mutually exclusive network rows. See [Network Setup](https://nathanneurotic.github.io/Simple-Media-System/network.html). | on / off |
 | **Autostart USB** | USB mass storage (`massN:`). See [USB](https://nathanneurotic.github.io/Simple-Media-System/usb.html). | on / off |
+| **Autostart i.LINK** | An i.LINK (IEEE 1394 / FireWire) drive as a BDM `massN:` device. See [i.LINK](https://nathanneurotic.github.io/Simple-Media-System/ilink.html). | on / off |
+| **Autostart MX4SIO** | The MX4SIO microSD adapter over SIO2 (`massN:`). The headline feature of this fork. See [MX4SIO](https://nathanneurotic.github.io/Simple-Media-System/mx4sio.html). | on / off |
+| **Autostart MMCE** | An MMCE device (SD2PSX / MemCard PRO2) in the memory-card slot (`mmce0:` / `mmce1:`). See [MMCE](https://nathanneurotic.github.io/Simple-Media-System/mmce.html). | on / off |
 | **Autostart HDD APA** | The internal HDD via the classic APA/PFS path (`hdd0:`); SMS lists the drive's PFS partitions so you can pick one. See [Internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html). | on / off |
 | **Autostart HDD BDM** | The internal HDD via ATA as a BDM `massN:` device — this is the **exFAT** path added by this fork. See [Internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html). | on / off |
-| **Autostart MX4SIO** | The MX4SIO microSD adapter over SIO2 (`massN:`). The headline feature of this fork. See [MX4SIO](https://nathanneurotic.github.io/Simple-Media-System/mx4sio.html). | on / off |
-| **Autostart i.LINK** | An i.LINK (IEEE 1394 / FireWire) drive as a BDM `massN:` device. See [i.LINK](https://nathanneurotic.github.io/Simple-Media-System/ilink.html). | on / off |
-| **Autostart MMCE** | An MMCE device (SD2PSX / MemCard PRO2) in the memory-card slot (`mmce0:` / `mmce1:`). See [MMCE](https://nathanneurotic.github.io/Simple-Media-System/mmce.html). | on / off |
+| **Autostart HOST ( ps2dev )** | The ps2dev `host:` stack (ps2client on a PC). One of three mutually exclusive network rows. | on / off |
+| **Autostart SMB** | The SMB1/CIFS share client. One of three mutually exclusive network rows. See [Network Setup](https://nathanneurotic.github.io/Simple-Media-System/network.html). | on / off |
 | **Autostart UDPFS** | The folder-served UDPFS network drive (`udpfs:`). Mutually exclusive with SMB/host for that boot. See [UDPFS](https://nathanneurotic.github.io/Simple-Media-System/network.html#udpfs). | on / off |
 
 Shared resources — choose one member of each pair
@@ -57,15 +63,15 @@ Shared resources — choose one member of each pair
 
 When a device isn't running yet, a matching item appears at the bottom of the Device menu. Selecting it starts that device immediately, so it shows up in the device row without a reboot. Once the device is up, its item disappears from the list. The wording matches each device:
 
+- **Start USB support**
+- **Start i.LINK support**
+- **Start MX4SIO support**
+- **Start MMCE support**
+- **Start HDD APA support**
+- **Start HDD BDM support** (ATA / exFAT)
+- **Start UDPFS network drive**
 - **Start SMB server support** (shown when an SMB server is configured)
 - **Start HOST ( ps2dev ) support**
-- **Start USB support**
-- **Start HDD support** (APA)
-- **Start HDD BDM** (ATA / exFAT)
-- **Start MX4SIO support**
-- **Start i.LINK support**
-- **Start MMCE support**
-- **Start UDPFS network drive**
 
 The Device menu also ends with a **Refresh connections** item, which re-probes the running devices — handy after hot-swapping a card or drive so its contents are re-read.
 
@@ -73,18 +79,26 @@ The Device menu also ends with a **Refresh connections** item, which re-probes t
 
  **Autostart** decides what comes up automatically at every boot (and is remembered once saved). **Start … support** is a one-shot "turn it on for this session" that doesn't change the Autostart toggle. A common flow: leave everything off, use **Start MX4SIO support** to test, then — once happy — flip **Autostart MX4SIO** on and [save](https://nathanneurotic.github.io/Simple-Media-System/settings.html#saving).
 
-### CD/DVD and controller options
+![SMS Device settings with all Autostart toggles off](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/device-settings.png)
 
-The rest of the Device menu covers the optical drive and controller behaviour, plus the network settings entry that links to the on-screen network setup.
+The top of Device settings: Autostart toggles.
+
+![SMS Device settings further down, with Start USB support highlighted](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/start-usb-support.png)
+
+Further down Device settings: CD/DVD and controller options, then the Start … support items.
+
+### Network, CD/DVD and controller options
+
+The other rows open the on-screen network setup and cover the optical drive and the controllers.
 
 | Option | What it does | Values |
 | --- | --- | --- |
 | **Network settings…** | Opens **Edit IPCONFIG.DAT** (the PS2's static IP, mask and gateway), the **Network protocol** selector, **SMB server…** — where share entries are added, edited and deleted — and the link parameters: **Operating mode**, plus **Duplex mode** and **Standard** when the mode is manual. See [Network Setup](https://nathanneurotic.github.io/Simple-Media-System/network.html). | opens sub-menu |
-| **Controller port 2** | Tells SMS what is plugged into controller port 2 so it reads it correctly. | gamepad / remote control / none |
-| **Pair Bluetooth controller** | Pairs a DualShock 3 or DualShock 4 to the connected USB Bluetooth dongle. The row appears only when the Bluetooth driver is available: connect the dongle, plug the controller into USB, run this command, then unplug the cable and power on the controller. | action |
 | **Disable CD/DVD** | Turns the optical (CD/DVD) source on or off. Disable it if you never use discs, so SMS doesn't wait on the drive. | on / off |
 | **CD/DVD speed** | Read speed for the optical drive. | low / medium / high |
+| **Controller port 2** | Tells SMS what is plugged into controller port 2 so it reads it correctly. | gamepad / remote control / none |
 | **Directional buttons** | Chooses how the D-pad is read — as a standard gamepad or as a remote control. | gamepad / remote control |
+| **Pair Bluetooth controller** | Pairs a DualShock 3 or DualShock 4 to the connected USB Bluetooth dongle. The row appears after the Start … support items, only when the Bluetooth driver is available: connect the dongle, plug the controller into USB, run this command, then unplug the cable and power on the controller. | action |
 
 ## Display settings — TV output & language
 
@@ -92,11 +106,15 @@ Everything about how SMS drives the screen, plus the interface language and char
 
 | Option | What it does | Values |
 | --- | --- | --- |
-| **TV system** | Chooses the video standard SMS outputs. | NTSC / PAL |
+| **TV system** | Chooses the video standard SMS outputs. A clean install starts on **auto**. | auto / NTSC / PAL / DTV 480p / DTV 576p / DTV 720p / DTV 1080i / VESA (60Hz) / VESA (75Hz) |
 | **Character set** | The code page used when drawing text (menus, file names, subtitles) — pick the one that matches your language/filenames. | cycles through the built-in character sets |
 | **Language** | English or the installed external `SMS.lng` pack; this row does not list every translation in the download ZIP. See [Languages & Fonts](https://nathanneurotic.github.io/Simple-Media-System/languages.html). | English / installed external pack |
 | **Adjust image left / right / up / down** | Nudge the whole picture to centre it on your TV. Four separate items, one per direction. | press to nudge |
 | **Advanced settings…** | Opens the advanced display sub-menu below (resolution, colour depth, sync parameters). Only needed for HD/VESA modes or fine tuning. | opens sub-menu |
+
+![SMS Display settings: TV system auto, Character set WinLatin1, Language English, Adjust image left, right, up and down, and Advanced settings](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/display-settings.png)
+
+Display settings.
 
 ### Advanced display settings
 
@@ -106,7 +124,7 @@ These control the raw output resolution and timing. They are for advanced users 
 | --- | --- |
 | **Display height** | The output framebuffer height in scanlines. |
 | **Display width** | The output framebuffer width in pixels. |
-| **Color resolution** | Framebuffer colour depth (also selectable from the Player menu). See [Color resolution](https://nathanneurotic.github.io/Simple-Media-System/settings.html#colour-res). |
+| **Color resolution** | The screen image's colour depth. A separate setting from [Player settings → Color resolution](https://nathanneurotic.github.io/Simple-Media-System/settings.html#colour-res), which sets the depth of each movie frame. |
 | **Synch. parameter 1 (video)** | Fine video-sync timing for the current mode. Adjust only if the picture rolls or is off-centre. |
 | **Synch. parameter 2 (GUI)** | The equivalent sync tuning for the on-screen GUI layer. |
 | **Synch. parameter 3 (Audio)** | The equivalent sync tuning for audio timing. |
@@ -142,9 +160,17 @@ These change how the file browser looks and behaves, and what SMS does on the re
 
  The colour options (**Active border color**, **Text color**, **Selection bar color**, and the subtitle colours in the Player menu) pick from SMS's 16-entry palette. Cycle the value to preview each colour live in the panel it affects, so you can match your skin. See [Themes & Skins](https://nathanneurotic.github.io/Simple-Media-System/themes.html) for the palette itself.
 
+![SMS Browser settings: Use background image none, Sound FX, Sort filesystem objects and Filter media files on, Display HDL partitions, Hide system partitions and Use exception handler off, and the border colours](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/browser-settings.png)
+
+Browser settings.
+
 ## Player settings — playback, subtitles & audio
 
 The biggest sub-menu. It covers subtitles, audio/SPDIF, volume, the scroll bar, colour resolution, an auto power-off timer, and an **MP3 settings** sub-menu for audio playback. Toggles are on/off; value items cycle with Left/Right; colour items pick a palette index.
+
+![SMS Player settings: MP3 settings, subtitle toggles, scroll bar time, S/PDIF and subtitle colours](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/player-settings.png)
+
+Player settings.
 
 ### Subtitles
 
@@ -168,10 +194,10 @@ SMS shows external subtitle files over video. These options control loading, loo
 
 | Option | What it does | Values |
 | --- | --- | --- |
-| **S/PDIF - Dolby Digital/DTS** | Passes AC3/DTS out over the optical S/PDIF port as a bitstream to an external decoder, instead of decoding on the PS2. | on / off |
+| **S/PDIF - Dolby Digital/DTS** | Passes AC3/DTS out over the optical S/PDIF port as a bitstream to an external decoder, instead of decoding on the PS2. Not used while **Video auto 2:2 pulldown** is on (that row appears in PAL and 576p, and hides this one). | on / off |
 | **Video auto 2:2 pulldown** | Applies 2:2 pulldown handling for correct playback of certain video cadences. | on / off |
 | **Default volume** | The starting playback volume level. | value |
-| **Color resolution** | Framebuffer colour depth used during playback / GUI. Higher looks better; lower saves video memory. | 16 bit / 32 bit |
+| **Color resolution** | The colour depth of each movie frame in video memory. **Auto** uses 32 bit when the frame fits beside the screen image and 16 bit when it does not, which is common in 720p and 1080i. A video with picture subtitles (DivX XSUB) stays at 32 bit, because SMS draws those subtitles in spare space that a 16-bit frame does not have. **32 bit** uses full colour; in 720p and 1080i that can share memory with the bottom of the screen and corrupt or flicker the lower part of the picture. When the screen itself is 16 bit (Display settings → Color resolution) and the frame does not fit, 32 bit also drops to 16 bit. **16 bit** always saves memory, with slight colour banding. | Auto / 32 bit / 16 bit |
 
 ### On-screen extras & scroll bar
 
